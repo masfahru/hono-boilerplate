@@ -1,5 +1,5 @@
 {
-  "name": "hono-qo7",
+  "name": "hono-boilerplate",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -11,7 +11,10 @@
     "format:fix": "prettier --write .",
     "check": "npm run lint && npm run format",
     "fix": "npm run lint:fix && npm run format:fix",
-    "prepare": "husky"
+    "prepare": "husky",
+    "docker:build": "docker build -t hono-boilerplate .",
+    "docker:run": "docker run -p 3000:3000 hono-boilerplate",
+    "docker:dev": "docker run -p 3000:3000 -v $(pwd)/src:/app/src hono-boilerplate"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.6",
